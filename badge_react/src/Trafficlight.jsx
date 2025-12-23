@@ -4,45 +4,35 @@ import { useState } from 'react'
 
 const Trafficlight = () => {
 
-    const[light,setLight]=useState('red')
-    useEffect(()=>{
-        let timer
-        if(light==='red'){
-            timer=setTimeout(() => {
-                setLight('green')
-                
-            },3000);
-        }
-        else if(light==='green')
-        {
-            timer=setTimeout(() => {
-                setLight('yellow')
-                
-            }, 3000);
-        }
-        
-        else if(light==='yellow')
-        {
-           timer= setTimeout(() => {
-                setLight('red')
-            },3000);
-        }
-        return(()=>clearTimeout(timer))
-    },[light])
+   const lights=[{color:"red",duration:3000},
+    {color:"yellow",duration:1000},
+    {color:"green",duration:2000}
 
+   ]
+  const [index,setIndex]=useState(0)
+     useEffect(()=>{
+        const intervel=setInterval(()=>{
+            setIndex(prev=>prev+1 %lights.length)
+        },lights[length].duration)
+        return()=>clearInterval(intervel)
+     },[index])
   return (
-    <div  style={{display:'flex',flexDirection:'column', gap:8}}>
+    <div  style={{display:'flex',flexDirection:'column', alignItems:'center',justifyContent:'center',height:'100vh', width:'100%',gap:"8px"}}>
 
-        <div style={{backgroundColor:light==='red'?'red':"black", height:'50px', width:'50px', borderRadius:"50%"}}>
+       
+            <div style={{backgroundColor:'black', height:'200px',width:'150px',borderRadius:'15px',}}>
+                
 
-        </div>
-
-        <div  style={{backgroundColor:light==='green'?'green':"black", height:'50px', width:'50px', borderRadius:"50%"}}>
-
-        </div>
-        <div  style={{backgroundColor:light=='yellow'?'yellow':'black' ,height:'50px', width:'50px',borderRadius:"50%"}}>
-
-        </div>
+          
+            {
+                Array.from({length:3}).map((_,i)=>{
+                    return <div style={{backgroundColor:i==index?lights[i].color:'gray',height:'50px',width:'50px',borderRadius:'50px',marginLeft:'50px',marginTop:'10px'}}>
+                            
+                    </div>
+                })
+            }
+              </div>
+              <div  style={{backgroundColor:'black',height:"500px",width:"20px",position:'absolute',top:'450px'}}> </div>
     </div>
   )
 }
